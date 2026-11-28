@@ -27,8 +27,8 @@ public class RechercheSteps {
         options.addArguments("--window-size=1920,1080");
 
         driver = new ChromeDriver(options);
-        wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        driver.get("https://wikipedia.org");
+        wait = new WebDriverWait(driver, Duration.ofSeconds(10));        
+        driver.get("https://fr.wikipedia.org");
     }
 
     @When("Je recherche le mot {string}")
