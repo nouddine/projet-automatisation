@@ -28,3 +28,6 @@ jobs:
 
       - name: 4. Executer les tests Maven (Selenium + Cucumber)
         run: mvn test
+        
+      - name: 5. Executer les tests de performance (Gatling)
+        run: mvn gatling:test
