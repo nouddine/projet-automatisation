@@ -1,0 +1,30 @@
+name: Tests Automatises QA (Selenium & Cucumber)
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  execution-tests:
+    name: Lancer les tests fonctionnels
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Recuperer le code du depot
+        uses: actions/checkout@v4
+
+      - name: 2. Configurer Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: 3. Installer Google Chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: 4. Executer les tests Maven (Selenium + Cucumber)
+        run: mvn test
