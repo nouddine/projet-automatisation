@@ -10,6 +10,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.StaleElementReferenceException;
 
 import java.time.Duration;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -29,21 +30,24 @@ public class RechercheSteps {
         driver = new ChromeDriver(options);
         wait = new WebDriverWait(driver, Duration.ofSeconds(10));       
         driver.get("https://fr.wikipedia.org");
-    }
-
+    }      
     
     @When("Je recherche le mot {string}")
     public void rechercherMot(String mot) {
-        WebElement champRecherche = wait.until(
-            ExpectedConditions.refreshed(
-                ExpectedConditions.elementToBeClickable(By.name("search"))
-            )
-        );
-        champRecherche.clear();
-        champRecherche.sendKeys(mot);
-        champRecherche.sendKeys(Keys.ENTER);
-    } 
-    
+        for (int tentative = 0; tentative < 3; tentative++) {
+            try {
+                WebElement champRecherche = wait.until(
+                    ExpectedConditions.elementToBeClickable(By.name("search"))
+                );
+                champRecherche.sendKeys(mot);
+                champRecherche.sendKeys(Keys.ENTER);
+                return;
+            } catch (StaleElementReferenceException e) {
+                // Wikipedia a remplace le champ dynamiquement, on reessaie aussitot
+            }
+        }
+    }
+
 
     @Then("Le titre de la page contient {string}")
     public void verifierTitre(String motAttendu) {
