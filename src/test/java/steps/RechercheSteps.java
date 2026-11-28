@@ -31,12 +31,19 @@ public class RechercheSteps {
         driver.get("https://fr.wikipedia.org");
     }
 
+    
     @When("Je recherche le mot {string}")
     public void rechercherMot(String mot) {
-        WebElement champRecherche = wait.until(ExpectedConditions.visibilityOfElementLocated(By.name("search")));
+        WebElement champRecherche = wait.until(
+            ExpectedConditions.refreshed(
+                ExpectedConditions.elementToBeClickable(By.name("search"))
+            )
+        );
+        champRecherche.clear();
         champRecherche.sendKeys(mot);
         champRecherche.sendKeys(Keys.ENTER);
-    }
+    } 
+    
 
     @Then("Le titre de la page contient {string}")
     public void verifierTitre(String motAttendu) {
