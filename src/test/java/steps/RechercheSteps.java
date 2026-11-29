@@ -48,22 +48,7 @@ public class RechercheSteps {
             }
         }
     }
-
-    @When("Je recherche le mot {string}")
-    public void rechercherMot(String mot) {
-        for (int tentative = 0; tentative < 3; tentative++) {
-            try {
-                WebElement champRecherche = wait.until(
-                    ExpectedConditions.elementToBeClickable(By.name("search"))
-                );
-                champRecherche.sendKeys(mot);
-                champRecherche.sendKeys(Keys.ENTER);
-                return;
-            } catch (StaleElementReferenceException e) {
-                // Wikipedia a remplace le champ dynamiquement, on reessaie aussitot
-            }
-        }
-    }
+ 
 
     @Then("Le titre de la page contient {string}")
     public void verifierTitre(String motAttendu) {
