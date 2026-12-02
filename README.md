@@ -42,4 +42,6 @@ mvn test
 
 Les tests fonctionnels s'exécutent automatiquement sur les serveurs Linux de GitHub à chaque mise à jour de la branche `main`. 
 Les résultats et rapports détaillés sont accessibles dans l'onglet **Actions** du dépôt.
+---
+*Auteur : **Noureddine Fenniche** — Framework d'Automatisation QA & Performance (Java / Selenium / Cucumber / Gatling)*
 
